@@ -771,12 +771,38 @@ const callAudio = new Audio();
 callAudio.preload = "none";
 const callState = { voice: Number(localStorage.getItem("uwVoice")) || 0, enabled:false, next:null, active:false, message:"", serial:0 };
 if (!callVoices[callState.voice]) callState.voice = 0;
+const callPreference="uwAthanEnabled";
+function restoreCalls(){
+  callState.enabled=!P.settings.example&&localStorage.getItem(callPreference)==="true";
+  callState.next=callState.enabled?pNext(Date.now()):null;
+}
+// Restore before the initial render, including when a visitor opens another section.
+// Only an explicit click on Enable & test or Test voice should play a sample.
+restoreCalls();
+window.addEventListener("storage",({key})=>{
+  if(key==="prayerPrefs"){
+    const prefs=read(key,null);
+    if(!prefs){callState.enabled=false;callState.next=null;stopCall();return;}
+    P.settings=prefs;P.cache.clear();
+    restoreCalls();
+    if(P.open)openPrayer();
+  }else if(key===callPreference){
+    restoreCalls();
+    if(!callState.enabled)stopCall();
+  }else if(key==="uwVoice"){
+    const voice=Number(localStorage.getItem(key));
+    callState.voice=callVoices[voice]?voice:0;
+  }else if(key===null){
+    callState.enabled=false;callState.next=null;stopCall();return;
+  }else return;
+  paintCall();
+});
 const athanName = () => t("Athan","Adhan","الأذان");
 function callPanel(){
   const s=callState;
   const enable=s.enabled?t("Turn off","Désactiver","إيقاف الأذان"):P.settings.example?pChangeName():t("Enable & test","Activer et tester","تفعيل وتجربة");
   const preview=s.active?t("Stop","Arrêter","إيقاف"):t("Test voice","Tester la voix","تجربة الصوت");
-  const hint=t("Five daily prayers. Keep this tab open and the device awake. Enable again after reloading.","Cinq prières par jour. Gardez cet onglet ouvert et l’appareil éveillé. Réactivez après actualisation.","للصلوات الخمس. اترك التبويب مفتوحًا والجهاز مستيقظًا. أعد التفعيل بعد إعادة تحميل الصفحة.");
+  const hint=t("Saved in this browser for all five prayers. Keep this tab open and your device awake. If sound is blocked, tap Test voice.","Réglage enregistré dans ce navigateur pour les cinq prières. Gardez cet onglet ouvert et l’appareil éveillé. Si le son est bloqué, touchez Tester la voix.","يُحفظ الإعداد في هذا المتصفح للصلوات الخمس. اترك التبويب مفتوحًا والجهاز مستيقظًا. إذا حُظر الصوت، اضغط على تجربة الصوت.");
   const next=s.enabled&&s.next?" · "+pNames()[s.next.i]+" "+pTime(s.next.time):"";
   return `<div style="padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:14px 0">
     <div class="xTools" style="margin:0 0 8px;gap:10px">
@@ -824,8 +850,7 @@ function startCall(i){
     if(serial!==s.serial)return;
     stopCall();s.error=true;
     if(e?.name==="NotAllowedError"){
-      s.enabled=false;s.next=null;
-      s.message=t("Sound blocked. Allow audio and enable Athan again.","Son bloqué. Autorisez le son et réactivez l’adhan.","اسمح بالصوت ثم أعد تفعيل الأذان.");
+      s.message=t("Sound blocked. Allow site audio, then tap Test voice in Prayer.","Son bloqué. Autorisez le son, puis touchez Tester la voix dans Prière.","الصوت محظور. اسمح بصوت الموقع ثم اضغط على تجربة الصوت في قسم الصلاة.");
     }else s.message=t("Athan unavailable. Check your connection or try another voice.","Adhan indisponible. Vérifiez la connexion ou changez de voix.","تعذر تشغيل الأذان. تحقق من الاتصال أو جرب صوتًا آخر.");
     paintCall();
   }
@@ -850,6 +875,7 @@ function toggleCalls(){
   if(P.settings.example)return pChoose();
   const s=callState;
   s.enabled=!s.enabled;
+  store(callPreference,s.enabled);
   s.next=s.enabled?pNext(Date.now()):null;
   if(s.enabled)startCall(-1);else stopCall();
 }
