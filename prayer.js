@@ -193,6 +193,7 @@ function renderPrayer() {
         ) +
         "</button>"
       : "") +
+    '<div id="callPanel">'+callPanel()+'</div>' +
     '<div class="pcards"><section id="pschedule"></section><section id="pcompass"></section><section id="pcalendar"></section></div>' +
     '<div class="pfoot flex space">' +
     btn(
@@ -511,6 +512,7 @@ function pCalendar() {
 function pSave() {
   store("prayerPrefs", P.settings);
   P.cache.clear();
+  if(callState.enabled)callState.next=pNext(Date.now());
   P.today = P.day = pToday();
   P.month = hStart(P.day);
   modal.close();
@@ -763,3 +765,111 @@ function pSettings() {
     pSave();
   };
 }
+
+const callVoices=[["Ahmad Al-Nafees","https://cdn.aladhan.com/audio/adhans/a1.mp3"],["Hafiz Mustafa Özcan","https://cdn.aladhan.com/audio/adhans/a2.mp3"],["Mishary Rashid Alafasy","https://cdn.aladhan.com/audio/adhans/a4.mp3"],["Mansour Al-Zahrani","https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3"]];
+const callAudio = new Audio();
+callAudio.preload = "none";
+const callState = { voice: Number(localStorage.getItem("uwVoice")) || 0, enabled:false, next:null, active:false, message:"", serial:0 };
+if (!callVoices[callState.voice]) callState.voice = 0;
+const athanName = () => t("Athan","Adhan","الأذان");
+function callPanel(){
+  const s=callState;
+  const enable=s.enabled?t("Turn off","Désactiver","إيقاف الأذان"):P.settings.example?pChangeName():t("Enable & test","Activer et tester","تفعيل وتجربة");
+  const preview=s.active?t("Stop","Arrêter","إيقاف"):t("Test voice","Tester la voix","تجربة الصوت");
+  const hint=t("Five daily prayers. Keep this tab open and the device awake. Enable again after reloading.","Cinq prières par jour. Gardez cet onglet ouvert et l’appareil éveillé. Réactivez après actualisation.","للصلوات الخمس. اترك التبويب مفتوحًا والجهاز مستيقظًا. أعد التفعيل بعد إعادة تحميل الصفحة.");
+  const next=s.enabled&&s.next?" · "+pNames()[s.next.i]+" "+pTime(s.next.time):"";
+  return `<div style="padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:14px 0">
+    <div class="xTools" style="margin:0 0 8px;gap:10px">
+      <strong style="margin-inline-end:auto">${athanName()} · <span class="accent">${s.enabled?t("On","Activé","مفعّل"):t("Off","Désactivé","متوقف")}${next}</span></strong>
+      <select style="flex:1 1 190px;max-width:280px;min-width:145px" aria-label="${athanName()}" onchange="chooseVoice(+this.value)">${callVoices.map(([name],i)=>`<option value="${i}" ${i===s.voice?"selected":""}>${name}</option>`).join("")}</select>
+      ${btn(s.active?"pause":"play",preview,"testCall()","btn",preview)}
+      ${btn(s.enabled?"":"clock-4",enable,"toggleCalls()","btn "+(s.enabled?"":"primary"),enable)}
+    </div>
+    <small>${hint}</small><div role="status" class="accent" style="overflow-wrap:anywhere">${qEsc(s.message)}</div></div>`;
+}
+function paintCall(){
+  const panel=$("#callPanel");
+  if(panel)panel.innerHTML=callPanel();
+  let bar=$("#callBanner");
+  if(!bar){
+    bar=document.createElement("div");bar.id="callBanner";
+    bar.style.cssText="position:fixed;bottom:calc(var(--bottom) + 10px);left:50%;transform:translateX(-50%);z-index:1000;max-width:94vw;width:max-content;background:var(--panel);color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0004;gap:12px;align-items:center";
+    document.body.append(bar);
+  }
+  const stop=t("Stop","Arrêter","إيقاف");
+  bar.style.display=callState.active||callState.error?"flex":"none";
+  bar.innerHTML=callState.active||callState.error?`<span role="status">${qEsc(callState.message)}</span>`+btn("",callState.active?stop:"×","stopCall()","btn",callState.active?stop:"×"):"";
+}
+function stopCall(){
+  const s=callState;
+  ++s.serial;clearTimeout(s.timer);s.active=s.error=false;s.message="";
+  callAudio.pause();callAudio.removeAttribute("src");callAudio.load();
+  paintCall();
+}
+function chooseVoice(i){
+  stopCall();callState.voice=i;store("uwVoice",i);paintCall();
+}
+function testCall(){
+  if(callState.active)stopCall();else startCall(-1);
+}
+function startCall(i){
+  const s=callState;
+  if(s.active)stopCall();
+  const serial=++s.serial;
+  s.active=true;s.error=false;
+  s.message=(i<0?t("Test","Essai","تجربة"):pNames()[i])+" · "+callVoices[s.voice][0];
+  if(!audio.paused)audio.pause();
+  callAudio.src=callVoices[s.voice][1];
+  function fail(e){
+    if(serial!==s.serial)return;
+    stopCall();s.error=true;
+    if(e?.name==="NotAllowedError"){
+      s.enabled=false;s.next=null;
+      s.message=t("Sound blocked. Allow audio and enable Athan again.","Son bloqué. Autorisez le son et réactivez l’adhan.","اسمح بالصوت ثم أعد تفعيل الأذان.");
+    }else s.message=t("Athan unavailable. Check your connection or try another voice.","Adhan indisponible. Vérifiez la connexion ou changez de voix.","تعذر تشغيل الأذان. تحقق من الاتصال أو جرب صوتًا آخر.");
+    paintCall();
+  }
+  s.timer=setTimeout(()=>fail(),20000);
+  callAudio.play().then(()=>{
+    if(serial!==s.serial)return;
+    clearTimeout(s.timer);
+    if(i<0)s.timer=setTimeout(stopCall,10000);
+  }).catch(fail);
+  paintCall();
+}
+callAudio.addEventListener("ended",stopCall);
+callAudio.addEventListener("error",()=>{
+  if(callState.active&&callAudio.error){
+    stopCall();callState.error=true;
+    callState.message=t("Athan audio failed. Try another voice.","Échec audio. Essayez une autre voix.","تعذر تشغيل الأذان. جرب صوتًا آخر.");
+    paintCall();
+  }
+});
+document.addEventListener("DOMContentLoaded",()=>audio.addEventListener("play",()=>{if(callState.active)stopCall()}));
+function toggleCalls(){
+  if(P.settings.example)return pChoose();
+  const s=callState;
+  s.enabled=!s.enabled;
+  s.next=s.enabled?pNext(Date.now()):null;
+  if(s.enabled)startCall(-1);else stopCall();
+}
+function checkCalls(now=Date.now()){
+  const s=callState;
+  if(!s.enabled)return;
+  if(!s.next){s.next=pNext(now);return}
+  if(now<s.next.time)return;
+  const due=s.next;
+  s.next=pNext(now);
+  paintCall();
+  if(now-due.time>=120000)return;
+  const fire=()=>{
+    if(!s.enabled||Date.now()-due.time>=120000||read("uwCallTime",0)===due.time)return;
+    store("uwCallTime",due.time);
+    startCall(due.i);
+  };
+  if(navigator.locks)navigator.locks.request("ummahwave-athan",fire).catch(fire);
+  else fire();
+}
+setInterval(checkCalls,5000);
+document.addEventListener("visibilitychange",()=>checkCalls());
+window.addEventListener("pageshow",()=>checkCalls());
