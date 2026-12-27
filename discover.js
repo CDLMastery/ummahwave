@@ -307,7 +307,7 @@ function renderDiscover() {
   if (i === 4 && location.hash === "#discover/hadith/sources")
     return sourcePage();
   if (i === 4)
-    return X.book >= 0 ? (location.hash.endsWith("/listen") ? showReadings(X.book) : xRead(X.book, H.ref || "", H.mode)) : xBooks();
+    return X.book >= 0 ? xRead(X.book, H.ref || "", H.mode) : xBooks();
   if (i === 5) return xSchedule();
   if (i === 6) return xCommunity();
   let featured = read("xLast", ""),
@@ -521,7 +521,7 @@ function xToggle(j) {
     s = read("xSaved", []);
   store("xSaved", s.includes(u) ? s.filter((v) => v !== u) : [u, ...s]);
   if (X.open && $("#xRows")) xRows();
-  if($("#readingList")) renderReadings();
+  if($("#narration") && +$("#narration").value===j && $("#xRecords"))selectReading(xTracks[j]);
   player();
 }
 function xPlayButton(r) {
@@ -596,6 +596,7 @@ function xPlay(j, advance = false) {
   Q.track = null;
   releaseLive();
   X.track = r;
+  if(r.book!=null && X.open && X.tab===4 && X.book===r.book && $("#xRecords"))selectReading(r);
   if(r.book==null)store("xLast", r.u);
   audio.src = r.u;
   audio.onloadedmetadata = () => {
@@ -768,6 +769,7 @@ async function xRead(i, n = "", mode = 1) {
     $("#hPanel").innerHTML =
       `<div class="hSummary"><b>${rows.length.toLocaleString(lang)} ${t("records", "entrées", "سجل")}</b> · ${mode === 0 ? stats.paired.toLocaleString(lang) + " " + t("original pairs", "paires originales", "نصوص ثنائية أصلية") + hReviewSummary(i) : mode === 1 ? b.name : hMode()[2]}${mode < 2 ? btn("list", hGap(), "hCoverage()", "accent", hGap()) : ""}</div><div class="xTools hSearch"><input type="search" id="xQuery" dir="auto" oninput="hQuery()" placeholder="${t("Reference, Arabic or English", "Référence, arabe ou anglais", "الرقم أو النص العربي أو الإنجليزي")}">${mode === 0 ? `<select aria-label="${hPairs()}" onchange="H.view=this.value;hRender()"><option value="both">${hPairs()}</option><option value="ar">العربية</option><option value="en">English</option></select>` : ""}${btn("refresh-cw", t("Reset", "Réinitialiser", "إعادة ضبط"), "hReset()", "btn")}</div><div class="hLayout"><details class="hContents" ${matchMedia("(min-width:781px)").matches ? "open" : ""}><summary class="xLine"><strong>${hIndex()}</strong><small>${chapters.length}</small></summary><input type="search" dir="auto" id="hFind" placeholder="${i === 7 ? t("Find a narrator", "Chercher un narrateur", "ابحث عن راوٍ") : t("Find a chapter", "Chercher un chapitre", "ابحث عن باب")}" oninput="hContents()"><div id="hItems"></div></details><div id="xRecords"></div></div>`;
     $("#xQuery").value = n;
+    matchReadings();
     hContents();
     hRender();
   } catch (e) {
@@ -807,6 +809,7 @@ function hContents() {
 }
 function hPick(p, k = -1) {
   history.replaceState(null, "", hUrl(X.book, "", H.mode));
+  if(p>=0)selectReading(headingRecording(p,k));
   Object.assign(H, { part: p, sub: k, page: 0, ref: "", gaps: false });
   $("#xQuery").value = "";
   $("#hFind").value = "";
@@ -1368,28 +1371,92 @@ function sourcePage() {
 
 function listenLabel(){return t("Listen in Arabic","Écouter en arabe","استمع بالعربية")}
 function readingTracks(i){return lessonFolders.get("host-"+(100+i))}
-function listenButton(i){return btn("headphones",listenLabel(),"openReadings("+i+")","btn primary",listenLabel()+" · "+readingTracks(i).length)}
-function openReadings(i){location.hash="#discover/hadith/"+HIndex[i].key+"/listen"}
+function openReadings(i){
+  if(X.open && X.tab===4 && X.book===i && $("#narration")){
+    $("#narration").scrollIntoView({block:"center"});
+  }else location.hash=hUrl(i,"",1);
+}
 function readingRow(r){
   const pos=read("time"+r.u,0);
   return `<article class="xRow"><bdi class="lessonNumber">${qEsc(String(r.part))}</bdi>${xPlayButton(r)}<div class="xText"><strong lang="ar" dir="rtl">${qEsc(r.n)}</strong><small>${xBookName(r.book)} · <bdi>${pos?xTime(pos)+" / ":""}${qEsc(r.d)}</bdi></small></div>${xSave(r)}</article>`;
 }
-function showReadings(i){
-  ++H.token;
-  X.book=i;
-  const credit=i===8?"يوسف نوح أحمد":i>=6?"مؤسسة خزائن الرحمن العلمية":"متون";
-  const label=t("Chapter name or number","Chapitre ou numéro","اسم الكتاب أو رقمه");
-  const back=t("Read the book","Lire le livre","قراءة الكتاب");
-  $("#discover").scrollTop=0;
-  $("#xBody").innerHTML=`<div class="readerLinks">${btn("arrow-left",hBack(),"xGo(4)","btn",hBack())}<a class="btn" href="${hUrl(i,"",1)}">${back}</a></div>
-    <div class="readerTitle"><h1>${xBookName(i)}</h1><small>${listenLabel()} · ${readingTracks(i).length}</small></div>
-    <p><bdi>${credit}</bdi> · ${t("Recording numbers may differ from the written edition.","La numérotation audio peut différer du texte.","قد يختلف ترقيم التسجيلات عن النص.")}</p>
-    <div class="xTools"><input type="search" id="readingSearch" dir="auto" aria-label="${label}" placeholder="${label}" oninput="renderReadings()"></div><div id="readingList"></div>`;
-  renderReadings();
+function chapterName(s){
+  return hNorm(s.replace(/[﵀-﷿]/g,"")).replace(/^\d+ /,"").replace(/^(كتاب|ابواب) /,"").replace(/ عن رسول الله$/,"").replace(/ى/g,"ي");
 }
-function renderReadings(){
-  const v=seerahSearch($("#readingSearch").value.trim()).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
-  const a=readingTracks(X.book).filter(r=>/^\d+$/.test(v)?+r.part===+v:seerahSearch(r.n).includes(v));
-  $("#readingList").innerHTML=a.map(readingRow).join("")||t("No matching chapters","Aucun chapitre trouvé","لا توجد نتائج");
-  xSync();
+function matchReadings(){
+  const headings=new Map(), recordings=new Map();
+  function add(map,s,value){
+    const key=chapterName(s);
+    if(key)map.set(key,map.has(key)?null:value);
+  }
+  H.data.chapters.forEach(([name,start,subs],p)=>{
+    add(headings,name,[p,-1]);
+    if(X.book===7)subs.forEach(([sub],k)=>add(headings,sub,[p,k]));
+  });
+  readingTracks(X.book).forEach(r=>add(recordings,r.n,r));
+  H.byHeading=new Map(); H.byRecording=new Map();
+  for(const [key,r] of recordings){
+    const place=headings.get(key);
+    if(place && r){H.byHeading.set(place.join(),r); H.byRecording.set(r,place)}
+  }
+  const playing=X.track?.book===X.book;
+  const first=H.data.rows.find(row=>row[0]===H.ref);
+  const initial=playing?X.track:headingRecording(first?.[5]??0,first?.[6]??-1);
+  selectReading(initial||readingTracks(X.book)[0]);
+  if(playing && !H.ref && H.byRecording.has(X.track)){
+    [H.part,H.sub]=H.byRecording.get(X.track);
+  }
+}
+function headingRecording(p,k){
+  return H.byHeading.get([p,k].join())||H.byHeading.get([p,-1].join());
+}
+function selectReading(r){
+  const select=$("#narration");
+  if(!select||!r)return;
+  if(!Array.from(select.options).some(o=>+o.value===xTracks.indexOf(r))){
+    $("#recordingFilter").value="";
+    select.innerHTML=recordingOptions(readingTracks(X.book));
+  }
+  select.value=xTracks.indexOf(r);
+  $("#narrationPlay").innerHTML=xPlayButton(r);
+  $("#narrationSave").innerHTML=xSave(r);
+  const place=H.byRecording.get(r);
+  const jump=$("#narrationJump");
+  jump.hidden=!place;
+  jump.style.display=place?"":"none";
+  $("#narrationNote").textContent=place?
+    t("Chapter match · Audio timing varies by edition.","Chapitre correspondant · Le minutage varie selon l’édition.","تطابق العنوان · يختلف التوقيت حسب الطبعة."):
+    t("Choose the text from the index. Recording numbers may differ.","Choisissez le texte dans l’index. La numérotation peut varier.","اختر النص من الفهرس، فقد يختلف ترقيم التسجيلات.");
+}
+function recordingOptions(tracks){
+  return tracks.map(r=>`<option value="${xTracks.indexOf(r)}">${qEsc(String(r.part))} · ${qEsc(r.n)} (${qEsc(r.d)})</option>`).join("");
+}
+function filterRecordings(value){
+  const v=hNorm(value), select=$("#narration");
+  const tracks=readingTracks(X.book).filter(r=>/^\d+$/.test(v)?+r.part===+v:hNorm(r.n).includes(v));
+  const previous=xTracks[+select.value];
+  select.innerHTML=recordingOptions(tracks);
+  if(tracks.length)selectReading(tracks.includes(previous)?previous:tracks[0]);
+  else{
+    $("#narrationPlay").innerHTML=$("#narrationSave").innerHTML="";
+    $("#narrationJump").style.display="none";
+    $("#narrationNote").textContent=t("No matching recordings","Aucun enregistrement","لا توجد نتائج");
+  }
+}
+function jumpReading(){
+  const place=H.byRecording.get(xTracks[+$("#narration").value]);
+  if(place)hPick(...place);
+}
+function listenButton(i){
+  const credit=i===8?"يوسف نوح أحمد":i>=6?"مؤسسة خزائن الرحمن العلمية":"متون";
+  const jump=t("Show chapter","Voir le chapitre","عرض الباب");
+  const search=t("Find recording","Chercher un enregistrement","البحث في التسجيلات");
+  return `<section style="width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong class="accent">${listenLabel()}</strong><small><bdi>${credit}</bdi> · ${readingTracks(i).length}</small><input id="recordingFilter" type="search" dir="auto" style="margin-inline-start:auto;flex:0 1 230px;min-width:0;padding:7px 10px" oninput="filterRecordings(this.value)" placeholder="${search}" aria-label="${search}"></div>
+  <div class="xTools" style="flex-wrap:nowrap;margin:8px 0"><span id="narrationPlay"></span>
+  <select style="flex:1;min-width:0;width:0" lang="ar" dir="rtl" id="narration" aria-label="${listenLabel()}" onchange="selectReading(xTracks[+this.value]);xSync()">
+  ${recordingOptions(readingTracks(i))}</select>
+  <span id="narrationSave"></span></div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px"><button type="button" class="accent" id="narrationJump" onclick="jumpReading()" hidden>${jump}</button><small id="narrationNote"></small></div>
+  </section>`;
 }
