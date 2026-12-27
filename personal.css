@@ -1,0 +1,518 @@
+#personal {
+  height: calc(100dvh - var(--top) - var(--bottom));
+  overflow: auto;
+  outline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.lwrap {
+  max-width: 1260px;
+  width: 92%;
+  margin: auto;
+  padding: 24px 0 40px;
+}
+.ltabs {
+  display: flex;
+  gap: 34px;
+  border-bottom: 1px solid var(--line);
+  margin: 8px 0 21px;
+}
+.ltabs button {
+  font-size: 15px;
+  height: 54px;
+  color: var(--dim);
+  font-weight: 600;
+  gap: 9px;
+}
+.ltabs .selected {
+  box-shadow: 0 2px var(--mint);
+  color: var(--mint);
+}
+.lhero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 23px 34px;
+  background: linear-gradient(105deg, #0f3543, #0e514e 72%, #0f373f);
+  border: 1px solid #295961;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #fff;
+}
+.lhero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(pattern.svg) center/102px;
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent 27%,
+    transparent 55%,
+    #000
+  );
+  opacity: 0.31;
+}
+.lring {
+  width: 110px;
+  height: 110px;
+  flex: none;
+  padding: 6px;
+  border-radius: 50%;
+  background: conic-gradient(#4cedc3 var(--done), #416368 0);
+}
+.lring strong {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0d3240;
+  color: #f8db9e;
+  font-size: 24px;
+}
+.lsummary small {
+  color: #a9e6d7;
+  font-size: 14px;
+}
+.lsummary h2 {
+  margin: 5px 0;
+  font-size: 28px;
+}
+.lsummary span {
+  font-size: 14px;
+  color: #d1e5ec;
+}
+.lhero .btn {
+  margin-inline-start: auto;
+  background: #56eac4;
+  border: 0;
+  border-radius: 22px;
+  color: #092b27;
+  font-weight: 650;
+  font-size: 14px;
+  height: 44px;
+  padding: 0 20px;
+}
+.lfilters,
+.planhead {
+  margin: 20px 0;
+}
+.lfilters .search {
+  flex: 1;
+  min-width: 0;
+  max-width: 500px;
+  height: 41px;
+}
+.lfilters .qselect {
+  margin-inline-start: auto;
+  max-width: 40%;
+}
+.memgrid,
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.memcard,
+.plans article,
+.lempty,
+.lrow {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px 20px;
+  min-width: 0;
+}
+.memcard {
+  display: block;
+  text-align: start;
+}
+.memcard:hover {
+  border-color: var(--mint);
+}
+.memcard .arab {
+  font-size: 24px;
+  margin-inline-start: auto;
+  line-height: 1.85;
+}
+.memcard strong {
+  font-size: 16px;
+}
+.memcard .qnum:before,
+.memcard .qnum:after {
+  border-color: var(--dim);
+  opacity: 0.5;
+}
+.mbar {
+  display: block;
+  height: 5px;
+  border-radius: 8px;
+  background: var(--line);
+  margin: 13px 0 10px;
+  overflow: hidden;
+}
+.mbar i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+}
+.mstate1 {
+  color: #8bbdfa;
+}
+.mstate2 {
+  color: var(--mint);
+}
+.mstate3 {
+  color: #f1ba75;
+}
+.light .mstate1 {
+  color: #185ba2;
+}
+.light .mstate3 {
+  color: #995204;
+}
+.memdialog > .btn {
+  width: 100%;
+}
+.memnums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+  max-height: 132px;
+  overflow: auto;
+  padding: 2px;
+}
+.memnums button {
+  border-radius: 7px;
+  height: 34px;
+  background: var(--card);
+  justify-content: center;
+  font-size: 13px;
+}
+.memnums .mstate2 {
+  background: var(--wash);
+}
+.memnums button.current {
+  outline: 2px solid currentColor;
+}
+.mempractice {
+  padding: 15px 0;
+}
+.mempractice .arab {
+  text-align: center;
+  max-height: 24vh;
+  overflow: auto;
+  font-size: 27px;
+  line-height: 2.1;
+  padding-bottom: 12px;
+  min-height: 65px;
+}
+.mempractice .btn {
+  margin: 0;
+  width: auto;
+}
+.mempractice .flex {
+  gap: 5px;
+}
+.memchoose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.memchoose .btn {
+  margin: 0;
+  padding: 0 5px;
+  font-weight: 600;
+}
+.memchoose .btn.active {
+  background: var(--wash);
+}
+.lrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ltext {
+  text-align: start;
+  min-width: 0;
+  flex: 1;
+}
+.ltext strong,
+.ltext small,
+.lnote {
+  display: block;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.lnote {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.lempty {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--dim);
+}
+.lempty > svg {
+  color: var(--mint);
+  width: 34px;
+  height: 34px;
+}
+.lempty h2 {
+  margin: 14px 0;
+  color: var(--ink);
+}
+.lempty .flex {
+  justify-content: center;
+}
+.lempty > .btn {
+  margin: auto;
+}
+.plans article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.plans h2,
+.planstep button,
+.queueName span {
+  overflow-wrap: anywhere;
+}
+.plans ol {
+  flex: 1;
+  margin: 0;
+  padding-inline-start: 20px;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.plans .solid {
+  color: var(--mint);
+  background: var(--wash);
+}
+.plans .solid:hover {
+  color: var(--bg);
+  background: var(--mint);
+}
+.planhead .primary {
+  flex: none;
+}
+.lform label {
+  display: block;
+  margin: 12px 0;
+  color: var(--dim);
+  font-size: 14px;
+  min-width: 0;
+}
+.lform input,
+.lform select {
+  width: 100%;
+  height: 41px;
+  margin-top: 6px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0 9px;
+  border-radius: 9px;
+}
+.lform .flex label {
+  flex: 1;
+  margin: 2px 0;
+}
+.lform button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.planstep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.planstep > button {
+  flex: 1;
+  text-align: start;
+}
+.planstep svg,
+.plans .flex svg {
+  width: 17px;
+}
+.planstep .flex {
+  gap: 14px;
+}
+#queue {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  gap: 20px;
+  background: var(--wash);
+  color: var(--mint);
+  font-size: 13px;
+}
+#queue svg {
+  width: 16px;
+  height: 16px;
+}
+.queueName {
+  min-width: 0;
+  max-width: 45%;
+  font-weight: 600;
+}
+.queueName span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#queue bdi,
+#left {
+  flex: none;
+}
+body.running :is(main, #library, #daily, #prayer, #personal) {
+  height: calc(100dvh - var(--top) - var(--bottom) - 40px);
+}
+@media (max-width: 1000px) {
+  .memgrid,
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lwrap {
+    width: 95%;
+  }
+}
+@media (max-width: 850px) {
+  #personal {
+    height: calc(100dvh - var(--top) - var(--bottom) - 50px);
+  }
+  body.running :is(main, #library, #daily, #prayer, #personal) {
+    height: calc(100dvh - var(--top) - var(--bottom) - 90px);
+  }
+  .lhero {
+    padding: 18px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .lring {
+    width: 83px;
+    height: 83px;
+  }
+  .lring strong {
+    font-size: 19px;
+  }
+  .lsummary h2 {
+    font-size: 21px;
+  }
+  .lwrap {
+    padding: 16px 0;
+  }
+  .ltabs {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .ltabs button {
+    font-size: 14px;
+  }
+  .lrow {
+    padding: 12px;
+  }
+  .lrow .flex {
+    gap: 9px;
+  }
+  .vactions {
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .lwrap {
+    width: 93%;
+  }
+  .memgrid,
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ltabs svg,
+  .lfilters .qselect svg,
+  .ltop .btn svg {
+    display: none;
+  }
+  .ltabs button {
+    font-size: 12px;
+    height: 42px;
+  }
+  .ltabs {
+    margin-bottom: 13px;
+  }
+  .ltop .btn {
+    padding: 0 8px;
+    font-size: 12px;
+    height: 34px;
+  }
+  .lhero .btn {
+    width: 100%;
+    height: 36px;
+    font-size: 13px;
+  }
+  .lsummary {
+    min-width: 0;
+    flex: 1;
+  }
+  .lsummary small,
+  .lsummary span {
+    font-size: 12px;
+  }
+  .lsummary h2 {
+    font-size: 18px;
+  }
+  .lfilters {
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .lfilters .btn,
+  .lfilters .search {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .memcard {
+    padding: 10px 15px;
+  }
+  .mbar {
+    margin: 6px 0;
+  }
+  .ltext > svg {
+    display: none;
+  }
+  .lrow {
+    font-size: 14px;
+  }
+  .planhead .primary {
+    padding: 0 9px;
+  }
+  .planhead .primary svg {
+    display: none;
+  }
+  #queue {
+    gap: 11px;
+  }
+  .mempractice .btn {
+    padding: 0 7px;
+  }
+  .mempractice .btn svg {
+    display: none;
+  }
+  .memnums {
+    max-height: 100px;
+  }
+}

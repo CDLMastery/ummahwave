@@ -1,0 +1,576 @@
+@font-face {
+  font-family: AmiriQ;
+  src: url(amiri.woff2);
+  font-display: swap;
+}
+#library {
+  height: calc(100dvh - var(--top) - var(--bottom));
+  display: grid;
+  grid-template-columns: clamp(320px, 27vw, 422px) minmax(0, 1fr);
+  position: relative;
+}
+#qside,
+.reader {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#qside {
+  background: var(--panel);
+  border-inline-end: 1px solid var(--line);
+  padding: 24px 22px 0;
+}
+#qside h1 {
+  font-size: 26px;
+}
+.qtabs {
+  display: flex;
+  gap: 22px;
+  margin: 15px 0 19px;
+  border-bottom: 1px solid var(--line);
+}
+.qtabs button {
+  padding: 8px 0 12px;
+  color: var(--dim);
+  font-weight: 550;
+  font-size: 14px;
+}
+.qtabs .selected {
+  color: var(--mint);
+  box-shadow: 0 2px var(--mint);
+}
+#qlist,
+#qscroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+#qlist {
+  margin: 15px -10px 0;
+  padding: 0 8px;
+}
+.qrow {
+  width: 100%;
+  padding: 13px 12px;
+  border-radius: 12px;
+  gap: 15px;
+  text-align: start;
+  min-height: 57px;
+}
+.qrow:hover {
+  background: var(--card);
+}
+.qrow.active {
+  background: var(--wash);
+  color: var(--mint);
+}
+.qrow .arab {
+  margin-inline-start: auto;
+  font-size: 22px;
+  line-height: 1.8;
+}
+.qnum {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  font-size: 12px;
+  color: var(--dim);
+}
+.qnum:before,
+.qnum:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  transform: rotate(45deg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.qnum:after {
+  transform: none;
+}
+.active .qnum,
+.active .qnum:before,
+.active .qnum:after {
+  color: var(--mint);
+  border-color: color-mix(in srgb, var(--mint) 45%, transparent);
+}
+.arab {
+  font-family: AmiriQ, "Traditional Arabic", serif;
+  font-weight: 400;
+}
+#qtools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 16px 3.6%;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+#qtools .btn {
+  white-space: nowrap;
+  min-width: 0;
+}
+.qselect select {
+  border: 0;
+  background: var(--card);
+  font-size: inherit;
+  max-width: 100%;
+}
+#qtools .btn svg,
+#qtools .btn svg:first-child {
+  width: 17px;
+}
+.qvoice span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jump {
+  margin-inline-start: auto;
+}
+.qinner {
+  width: min(92%, 1050px);
+  margin: auto;
+  padding: 24px 0;
+}
+.qbanner,
+.qcover {
+  background: radial-gradient(ellipse at top, #165453, #0d373d 65%, #0a2d34);
+  position: relative;
+  color: #effffc;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #255355;
+}
+.qbanner {
+  text-align: center;
+  border-radius: 18px;
+  padding: 8px 10px 19px;
+  color: #bad9d8;
+  font-size: 13px;
+}
+.qbanner:before,
+.qcover:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(pattern.svg);
+  background-size: 95px;
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent 42%,
+    transparent 58%,
+    #000
+  );
+  opacity: 0.45;
+  z-index: -1;
+}
+.qbanner .arab {
+  color: #f9dfaa;
+  font-size: 46px;
+  line-height: 1.7;
+  padding-bottom: 6px;
+}
+.qbanner h2 {
+  color: white;
+  font-size: 21px;
+  letter-spacing: 0;
+  margin-bottom: 3px;
+}
+#qstart {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+#qstart .btn {
+  border-radius: 25px;
+  background: #4be8c1;
+  color: #092d2d;
+  padding: 0 20px;
+  font-weight: 700;
+  height: 37px;
+  border: 0;
+}
+.qcover {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #ffe1aa;
+  flex: none;
+}
+.qcover:before {
+  mask-image: none;
+  opacity: 0.25;
+}
+.qcover svg {
+  width: 26px;
+  height: 26px;
+}
+.qcredit {
+  min-height: 46px;
+  padding: 8px 3px;
+  color: var(--dim);
+  font-size: 12px;
+}
+#qverses article {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 24px 24px 10px;
+}
+#qverses article.now {
+  background: color-mix(in srgb, var(--wash) 49%, var(--bg));
+  border-radius: 15px;
+  box-shadow: inset 3px 0 var(--mint);
+  border-color: transparent;
+}
+.vactions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  color: var(--dim);
+  padding-top: 7px;
+}
+.vactions b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.vactions svg {
+  width: 17px;
+  height: 17px;
+}
+.now .vactions b {
+  color: var(--mint);
+}
+.now .circle {
+  background: var(--mint);
+  color: #092824;
+}
+.vtext {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vtext .arab {
+  font-size: clamp(28px, 2.25vw, 40px);
+  line-height: 2.15;
+  padding-bottom: 10px;
+}
+.vtext p {
+  font-size: 17px;
+  margin: 10px 0 3px;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--ink) 87%, var(--dim));
+  white-space: pre-line;
+}
+.vtext p[lang="ur"] {
+  font-size: 21px;
+  line-height: 2;
+}
+.vtext details {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.vtext details p {
+  font-size: 14px;
+  color: var(--dim);
+}
+.vtext summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.qend {
+  padding: 22px 0;
+}
+.qtimes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.qtimes label {
+  flex: 1;
+  position: relative;
+}
+.qtimes input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.qtimes span {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  background: var(--card);
+  border-radius: 9px;
+}
+.qtimes input:checked + span {
+  background: var(--wash);
+  color: var(--mint);
+  outline: 1px solid var(--mint);
+}
+.qtimes input:focus-visible + span {
+  outline: 2px solid var(--ink);
+}
+.mobileOnly,
+#qtools .mobileOnly {
+  display: none;
+}
+@media (max-width: 1060px) {
+  #qtools {
+    gap: 6px;
+    padding: 13px;
+  }
+  #qtools .btn {
+    padding: 0 8px;
+  }
+  .qvoice {
+    max-width: 180px;
+  }
+  #qtools .btn[onclick^="qRepeat"] span {
+    display: none;
+  }
+  nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 850px) {
+  #library {
+    height: calc(100dvh - var(--top) - var(--bottom) - 50px);
+    grid-template-columns: 100%;
+  }
+  #qside {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  #library.drawer #qside,
+  .mobileOnly,
+  #qtools .mobileOnly {
+    display: flex;
+  }
+  .qinner {
+    padding: 13px 0;
+    width: 94%;
+  }
+  .qbanner {
+    padding: 2px 6px 12px;
+  }
+  .qbanner .arab {
+    font-size: 37px;
+  }
+  .qbanner h2 {
+    font-size: 18px;
+  }
+  #qstart {
+    margin-top: 9px;
+  }
+  .qcover {
+    width: 42px;
+    height: 42px;
+  }
+  #qverses article {
+    padding: 12px 14px;
+    display: block;
+  }
+  .vactions {
+    flex-direction: row;
+    padding: 0;
+    gap: 16px;
+  }
+  .vactions .circle {
+    margin-inline-start: auto;
+    width: 32px;
+    height: 32px;
+  }
+  .vtext .arab {
+    font-size: 27px;
+  }
+  .vtext p {
+    font-size: 16px;
+  }
+  nav button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+  }
+  nav {
+    gap: 3px;
+  }
+  #qtools {
+    padding: 10px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #qtools .btn {
+    font-size: 12px;
+    padding: 0 6px;
+    height: 35px;
+    gap: 5px;
+  }
+  .qvoice {
+    flex: 1;
+    max-width: none;
+  }
+  #qtools label svg {
+    display: none;
+  }
+  #qtools .jump {
+    margin: 0;
+  }
+}
+@media (max-width: 530px) {
+  #qtools .qvoice {
+    flex-basis: 52%;
+  }
+  #qtools .qselect:not(.jump) {
+    flex-basis: 28%;
+  }
+  #qtools .jump {
+    flex: 1;
+  }
+  #qtools .btn[onclick^="qRepeat"] span {
+    display: inline;
+  }
+  #qtools .btn[onclick^="qRepeat"] {
+    flex: 1;
+  }
+  .qcredit {
+    font-size: 11px;
+  }
+}
+@media (max-width: 530px) {
+  #qtools {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #qtools .qvoice {
+    grid-column: span 2;
+  }
+  #qtools .btn[onclick^="qRepeat"] {
+    grid-column: span 2;
+  }
+  #qtools .jump {
+    grid-column: span 2;
+  }
+  #qtools .btn {
+    height: 32px;
+  }
+  .qcredit {
+    padding: 6px 0;
+  }
+}
+@media (max-width: 850px) {
+  footer:has(.qcover) .transport button:first-child {
+    display: flex;
+  }
+  footer:has(.qcover) .controls button:last-child {
+    display: none;
+  }
+  footer:has(.qcover) .copy small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.qprofile {
+  margin-bottom: 16px;
+  gap: 14px;
+}
+.qprofile .circle {
+  color: var(--mint);
+}
+.qchapter {
+  gap: 5px;
+  padding-inline-end: 7px;
+  border-radius: 12px;
+}
+.qchapter.active {
+  background: var(--wash);
+}
+.qchapter .qrow {
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  padding-inline: 7px;
+}
+.qchapter .qrow .arab {
+  white-space: nowrap;
+  font-size: 20px;
+}
+.qchapter .circle {
+  width: 32px;
+  height: 32px;
+}
+.qchapter [data-icon="pause"] {
+  background: var(--mint);
+  color: var(--bg);
+}
+.qrow .copy + svg {
+  margin-inline-start: auto;
+  width: 16px;
+}
+[dir="rtl"] :is(.qprofile .circle svg, .qrow .copy + svg) {
+  transform: scaleX(-1);
+}
+.recRow .qrow {
+  flex: 1;
+  min-width: 0;
+}
+.recRow {
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.recRow [data-favorite] button,
+.qprofile [data-favorite] button {
+  padding: 10px;
+}
+.qprofile [data-favorite] {
+  margin-inline-start: auto;
+}
+.radioHeading {
+  grid-column: 1/-1;
+  margin: 24px 0 6px;
+}
+#results .recRow .qrow {
+  background: var(--card);
+}
+#results .recRow .qrow > svg:first-child {
+  color: var(--mint);
+}
+#results .recRow .qrow:hover {
+  background: var(--wash);
+}
+
+#library:is(.surahOnly, .noRecitation)
+  :is(button[onclick^="qClick("], button[onclick^="qRepeat("]) {
+  display: none;
+}
+
+dialog.qWatch {
+  width: min(840px, 96vw);
+  padding: 16px;
+}
+.qWatch iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  max-height: 66dvh;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}

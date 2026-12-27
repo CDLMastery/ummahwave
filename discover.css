@@ -1,0 +1,864 @@
+#discover {
+  height: calc(
+    100dvh - var(--top) - var(--bottom) - var(--xNav, 0px) - var(--xRun, 0px)
+  );
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+body.running #discover {
+  --xRun: 40px;
+}
+#discover .ltabs {
+  overflow: auto;
+  gap: 26px;
+  scrollbar-width: none;
+  justify-content: space-between;
+}
+#discover .ltabs button {
+  flex: none;
+  white-space: nowrap;
+}
+#discover .ltabs .selected {
+  box-shadow: inset 0 -2px var(--mint);
+}
+#discover .lhero {
+  min-height: 145px;
+}
+.xArt {
+  width: 94px;
+  height: 94px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0c2c37;
+  color: #f6d898;
+  border: 1px solid #ac9c684f;
+}
+.xArt svg {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.45;
+}
+#discover .lsummary {
+  flex: 1;
+}
+#discover .lhero .circle {
+  width: 56px;
+  height: 56px;
+}
+.xGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 24px;
+}
+.xCard,
+.xRow,
+.xRecord {
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  gap: 16px;
+  text-align: start;
+  display: flex;
+  align-items: center;
+}
+.xCard {
+  font-weight: 650;
+  font-size: 17px;
+  min-height: 94px;
+  justify-content: flex-start;
+}
+.xCard i {
+  background: var(--wash);
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  flex: none;
+}
+.xCard:nth-child(3n + 2) i {
+  background: #352d31;
+  color: #f8cc8a;
+}
+.xCard:nth-child(3n) i {
+  background: #242d4c;
+  color: #bec4ff;
+}
+.xCard i svg {
+  width: 26px;
+  height: 26px;
+}
+#discover small,
+.xFoot small,
+#discover p {
+  color: var(--dim);
+  font-weight: 450;
+  font-size: 14px;
+}
+#discover .lsummary small {
+  color: #a9e6d7;
+}
+#discover small {
+  display: block;
+  margin-top: 4px;
+}
+#discover .active,
+.xCard:hover {
+  background: var(--wash);
+  border-color: var(--mint);
+}
+.xTools,
+.xLine,
+.xRadio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.xRadio {
+  margin: 0;
+  font-weight: 600;
+}
+.xLine {
+  justify-content: space-between;
+}
+.xLine h2,
+.xLine h3 {
+  margin: 8px 0;
+}
+.xTools input,
+.xTools select,
+dialog form select {
+  background: var(--card);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+.xTools input {
+  flex: 1;
+  min-width: 170px;
+}
+.xTools .btn {
+  width: auto;
+}
+.xRow {
+  margin-bottom: 8px;
+  padding: 13px 18px;
+  gap: 16px;
+}
+.xText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.xText strong {
+  display: block;
+  font-size: 16px;
+}
+.xRow .circle.primary {
+  width: 40px;
+  height: 40px;
+  background: var(--wash);
+  color: var(--mint);
+}
+.xRow .circle.primary:hover {
+  background: var(--mint);
+  color: var(--bg);
+}
+#discover a {
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--dim);
+  gap: 6px;
+}
+#discover a:hover {
+  color: var(--mint);
+}
+.xSaved svg {
+  fill: currentColor;
+}
+.xRecord {
+  display: block;
+  margin: 14px 0;
+}
+#discover .xRecord p {
+  font:
+    23px/2.1 "Traditional Arabic",
+    serif;
+  color: var(--ink);
+  text-align: right;
+}
+.xRecord .xLine {
+  color: var(--mint);
+}
+.xFoot {
+  width: 100%;
+  overflow: hidden;
+}
+.xFoot button {
+  display: block;
+  text-align: start;
+  font-weight: bold;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xFoot input {
+  width: 100%;
+  accent-color: var(--mint);
+  height: 8px;
+  display: block;
+  margin: 5px 0;
+}
+@media (min-width: 1081px) and (max-width: 1430px) {
+  nav {
+    gap: 14px;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 1000px) {
+  .xGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  #discover .ltabs {
+    gap: 19px;
+  }
+}
+@media (max-width: 850px) {
+  #discover {
+    --xNav: 50px;
+  }
+  nav button {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 10px;
+    gap: 3px;
+  }
+  .xArt {
+    width: 58px;
+    height: 58px;
+  }
+  .xArt svg {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-width: 650px) {
+  .xGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .xCard {
+    min-height: 64px;
+    padding: 9px 14px;
+    font-size: 15px;
+  }
+  .xCard i {
+    width: 40px;
+    height: 40px;
+  }
+  .xRow {
+    gap: 10px;
+    padding: 12px;
+  }
+  .xRow a.flex {
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  .xRow .circle.primary {
+    width: 34px;
+    height: 34px;
+  }
+  .xText strong {
+    font-size: 14px;
+  }
+  #discover small {
+    font-size: 12px;
+  }
+  .xArt {
+    display: none;
+  }
+  #discover .lhero {
+    padding: 18px;
+    gap: 12px;
+  }
+  #discover .lsummary h2 {
+    font-size: 19px;
+  }
+  #discover .lhero .circle {
+    width: 44px;
+    height: 44px;
+  }
+  .xLine h2 {
+    font-size: 19px;
+  }
+  .xTools {
+    gap: 7px;
+  }
+  .xTools select {
+    width: 100%;
+  }
+  .xTools .btn {
+    padding: 0 10px;
+  }
+  .xFoot small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 430px) {
+  nav button {
+    font-size: 9px !important;
+  }
+  html[lang="fr"] nav button {
+    font-size: 8px !important;
+  }
+}
+@media (max-width: 355px) {
+  nav button {
+    font-size: 0 !important;
+  }
+  nav button svg {
+    display: block;
+  }
+}
+
+#discover {
+  outline: none;
+}
+@media (max-width: 850px) {
+  #discover .ltabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 4px;
+  }
+  #discover .ltabs button {
+    height: 36px;
+    justify-content: center;
+    font-size: 12px;
+  }
+  #discover .ltabs svg {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #discover .ltabs button {
+    font-size: 10px;
+  }
+}
+
+#podcastDock {
+  position: fixed;
+  inset-inline-end: 14px;
+  bottom: calc(var(--bottom) + 12px);
+  z-index: 20;
+  width: min(520px, calc(100vw - 28px));
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px #0006;
+  overflow: hidden;
+}
+#podcastDock .xLine {
+  margin: 10px 15px;
+  font-size: 13px;
+}
+#podcastDock iframe {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+}
+@media (max-width: 850px) {
+  #podcastDock {
+    bottom: calc(var(--bottom) + 56px);
+  }
+}
+
+.hBook span {
+  min-width: 0;
+}
+#discover .hBook small:last-child {
+  color: var(--mint);
+}
+.hSummary {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.hSummary button {
+  margin-inline-start: 15px;
+  gap: 5px;
+}
+.hLayout {
+  display: grid;
+  grid-template-columns: minmax(240px, 27%) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.hContents {
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  position: sticky;
+  top: 12px;
+}
+.hContents .xLine,
+.hPager.xLine {
+  margin: 0 0 10px;
+}
+.hContents input,
+.hPager input {
+  display: block;
+  background: var(--card);
+  border-radius: 9px;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+}
+#hItems {
+  max-height: calc(100dvh - 360px);
+  min-height: 160px;
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+  margin-top: 12px;
+  overscroll-behavior: contain;
+}
+#hItems button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+  padding: 10px;
+  gap: 7px;
+  border-radius: 8px;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: normal;
+}
+#hItems button:hover,
+#hItems button.active {
+  color: var(--mint);
+  background: var(--wash);
+}
+#hItems .hSub {
+  font-weight: 400;
+  font-size: 13px;
+  padding-inline-start: 20px;
+}
+#hItems small {
+  font-size: 12px;
+  margin: 0;
+  flex: none;
+}
+#xRecords {
+  min-width: 0;
+  scroll-margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.hPager form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.hPager input {
+  width: 72px;
+  margin: 0;
+  height: 36px;
+}
+.hPager button.btn {
+  width: 38px;
+  height: 36px;
+  padding: 0;
+}
+.hPager small {
+  margin-inline-end: auto;
+}
+.hEnglish {
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 8px;
+}
+#discover .hEnglish small {
+  margin-bottom: 9px;
+}
+#discover .xRecord > small {
+  line-height: 1.6;
+}
+.hAudit {
+  max-height: 60dvh;
+  overflow: auto;
+  line-height: 1.6;
+}
+.hAudit .btn {
+  margin: 12px 0;
+}
+#discover .xRecord .xLine:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 780px) {
+  .hLayout {
+    display: block;
+  }
+  .hContents {
+    position: static;
+    padding: 12px;
+    margin: 0 0 14px;
+  }
+  #hItems {
+    min-height: 0;
+    max-height: 138px;
+  }
+  #hItems button {
+    padding: 7px;
+  }
+  .hModes button.btn {
+    font-size: 12px;
+    min-height: 34px;
+    height: auto;
+  }
+  .hSearch select {
+    width: auto;
+    flex: 1;
+  }
+  .hPager.xLine {
+    gap: 6px;
+  }
+  .hPager input {
+    width: 60px;
+  }
+  .hPager button.btn {
+    width: 30px;
+  }
+  .hPager form {
+    font-size: 12px;
+  }
+  #discover .xRecord p {
+    font-size: 21px;
+  }
+  .xRecord {
+    padding: 12px;
+  }
+  .hEnglish {
+    font-size: 15px;
+  }
+}
+.hCompare {
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+.hCompare summary {
+  color: var(--mint);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.hCompare[open] summary {
+  margin-bottom: 14px;
+}
+#discover .hSummary button {
+  display: inline-flex;
+  vertical-align: middle;
+}
+#hItems span {
+  overflow-wrap: anywhere;
+}
+#discover a.hRef {
+  color: var(--mint);
+  font-size: 15px;
+}
+#discover a.hRef:hover {
+  text-decoration: underline;
+}
+
+body.noPlayer {
+  --bottom: 0px;
+}
+footer .stopPlayer {
+  width: 32px;
+  height: 36px;
+  color: var(--dim);
+  flex: none;
+  margin-inline-start: 10px;
+}
+footer .stopPlayer:hover {
+  color: var(--mint);
+}
+@media (max-width: 850px) {
+  footer .stopPlayer {
+    margin: 0;
+    width: 22px;
+  }
+  footer > .flex:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  footer > .controls {
+    width: auto;
+    flex: none;
+  }
+  footer .transport {
+    flex: none;
+  }
+  footer {
+    gap: 7px;
+  }
+}
+@media (max-width: 390px) {
+  footer .transport button:first-child {
+    display: none;
+  }
+  footer .cover,
+  footer .qcover {
+    display: none;
+  }
+}
+
+.reviewSummary {
+  display: block;
+  color: var(--dim);
+  font-weight: 450;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+.reviewNote {
+  margin: 14px 0;
+  padding: 12px 15px;
+  border-inline-start: 3px solid var(--mint);
+  background: var(--card);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#discover .reviewNote a {
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+#discover .xRecord p {
+  white-space: pre-line;
+}
+#discover .methodLink,
+.methodLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+#discover .methodLink {
+  margin-block: 8px 14px;
+}
+.methodLink svg,
+.methodLinks svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.methods {
+  max-width: 920px;
+  margin: auto;
+  padding-bottom: 36px;
+}
+.methodCard {
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 28px);
+  margin-block: 16px;
+}
+#discover .methodCard h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.methodCard p {
+  line-height: 1.7;
+  margin: 10px 0 16px;
+}
+.methodLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.methodCard details {
+  border-top: 1px solid var(--line);
+}
+.methodCard summary {
+  cursor: pointer;
+  padding-block: 14px;
+  color: var(--mint);
+  font-weight: 600;
+}
+.methodCard h4 {
+  margin: 6px 0 10px;
+}
+.methodCard details .methodLinks {
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.methodRef {
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+.methodLinks a:hover,
+#discover .methodLink:hover {
+  text-decoration: underline;
+}
+
+#discover .seerahSeries {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#discover .seerahSeries a {
+  text-decoration: none;
+  color: inherit;
+}
+#discover .seerahSeries .active {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: var(--wash);
+}
+@media (max-width: 610px) {
+  #discover .seerahSeries {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #discover .seerahSeries a {
+    min-height: 66px;
+  }
+}
+
+.lessonFolder {
+  margin-block: 10px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+}
+.lessonFolder summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  border-radius: 14px;
+}
+.lessonFolder summary::-webkit-details-marker {
+  display: none;
+}
+.lessonFolder summary:hover,
+.lessonFolder summary:focus-visible,
+.lessonFolder[open] summary {
+  background: var(--wash);
+}
+.folderIcon {
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--wash);
+  border-radius: 12px;
+  flex: none;
+}
+.folderIcon svg {
+  width: 25px;
+  height: 25px;
+}
+.folderArrow {
+  width: 10px;
+  height: 10px;
+  border-inline-end: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
+  transform: rotate(45deg);
+  margin-inline: 8px;
+}
+.lessonFolder[open] .folderArrow {
+  transform: rotate(225deg);
+}
+.lessonFolder .xRow {
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+}
+.lessonNumber {
+  font-weight: 650;
+  color: var(--mint);
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .lessonFolder summary {
+    padding: 12px;
+    gap: 10px;
+  }
+  .lessonFolder .xRow {
+    padding: 12px 8px;
+    gap: 7px;
+  }
+  .lessonNumber {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 900px) {
+  #discover .tafsirCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fawzanNote {
+  color: var(--dim);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+#discover .localSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 0;
+}
+dialog .localArabic {
+  font-size: 1.35rem;
+  line-height: 2;
+  color: var(--ink);
+}

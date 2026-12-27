@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UmmahWave · Islamic Radio</title>
+    <meta name="theme-color" content="#091320" />
+    <link rel="icon" href="logo.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="quran.css" />
+    <link rel="stylesheet" href="prayer.css" />
+    <link rel="stylesheet" href="daily.css" />
+    <link rel="stylesheet" href="personal.css" />
+    <link rel="stylesheet" href="discover.css" />
+    <link rel="stylesheet" href="hierarchy.css" />
+  <meta name="description" content="Explore Islamic radio on an interactive globe, listen to Quran recitations, and find prayer times, daily duas and Hadith."><link rel="canonical" href="https://ummahwave.com/"></head>
+  <body>
+    <header></header>
+    <main>
+      <section id="sky">
+        <canvas id="stars"></canvas><canvas id="earth"></canvas>
+        <div id="pins"></div>
+        <div id="maptools"></div>
+      </section>
+      <aside>
+        <div id="filters"></div>
+        <div id="results"></div>
+      </aside>
+    </main>
+    <section id="library" hidden></section>
+    <section id="prayer" hidden></section>
+    <section id="daily" hidden></section>
+    <section id="personal" hidden></section>
+    <div id="queue" hidden></div>
+    <section id="discover" hidden></section>
+    <footer></footer>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <audio preload="none"></audio>
+    <script src="d3.min.js"></script>
+    <script src="topojson-client.min.js"></script>
+    <script src="map.js"></script>
+    <script src="icons.js"></script>
+    <script src="data.js"></script>
+    <script src="hls.js"></script>
+    <script src="library.js"></script>
+    <script src="reciters.js"></script>
+    <script src="quran.js"></script>
+    <script src="adhan.js"></script>
+    <script src="prayer.js"></script>
+    <script src="daily.js"></script>
+    <script src="personal.js"></script>
+    <script src="catalog.js"></script>
+    <script src="uthaymeen-tafsir.js"></script>
+    <script src="fawzan-tafsir.js"></script>
+    <script src="hadith-index.js"></script>
+    <script>const HReview={}</script>
+    <script src="discover.js"></script>
+    <script src="app.js"></script>
+    <script src="globe.js"></script>
+  </body>
+</html>

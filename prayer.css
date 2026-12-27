@@ -1,0 +1,449 @@
+#prayer {
+  height: calc(100dvh - var(--top) - var(--bottom));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.pwrap {
+  max-width: 1390px;
+  width: 92%;
+  margin: auto;
+  padding: 25px 0;
+}
+.ptop {
+  margin-bottom: 18px;
+}
+.ptop h1 {
+  margin-bottom: 5px;
+}
+.ptop .btn {
+  font-size: 14px;
+  gap: 10px;
+}
+.ptop .btn svg:last-child {
+  width: 18px;
+}
+.phero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  height: clamp(155px, 19vh, 215px);
+  padding: 0 3%;
+  background: #0c253c;
+  border: 1px solid #3b5064;
+}
+.phero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(dusk.svg) center/100% 100%;
+  z-index: -1;
+}
+.pnext {
+  color: #65f3ca;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#pname {
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 7px 0;
+}
+#pname span {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: #ffe1af;
+  margin-inline-start: 12px;
+}
+#pcount,
+.plocal {
+  color: #d6e4ee;
+  font-variant-numeric: tabular-nums;
+}
+#pcount b {
+  color: white;
+  font-weight: 550;
+  margin-inline-start: 4px;
+}
+.plocal {
+  text-align: end;
+  font-size: 13px;
+  align-self: flex-start;
+  padding-top: 24px;
+}
+#pclock {
+  font-size: 23px;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.example {
+  font-size: 13px;
+  color: var(--mint);
+  margin: 12px 0 -5px;
+  gap: 7px;
+}
+.example svg {
+  width: 16px;
+}
+.pcards {
+  display: grid;
+  grid-template-columns: 1fr 0.91fr 1.12fr;
+  gap: 18px;
+  margin-top: 19px;
+}
+.pcards section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 21px 23px;
+  min-width: 0;
+}
+.parrow {
+  color: var(--dim);
+}
+.parrow svg {
+  width: 18px;
+}
+.ptimes {
+  margin: 13px 0;
+}
+.ptime {
+  padding: 10px 12px;
+  gap: 14px;
+  border-radius: 9px;
+  font-size: 15px;
+  min-height: 43px;
+}
+.ptime svg {
+  color: var(--dim);
+  width: 19px;
+}
+.ptime b {
+  margin-inline-start: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pactive {
+  color: var(--mint);
+  background: var(--wash);
+  font-weight: 650;
+}
+.pactive svg {
+  color: inherit;
+}
+#pschedule .btn {
+  width: 100%;
+}
+#pcompass {
+  text-align: center;
+}
+#pcompass h2 {
+  text-align: start;
+}
+.dial {
+  display: block;
+  width: 100%;
+  height: clamp(195px, 26vh, 246px);
+  margin: 4px auto 0;
+}
+.bearing {
+  display: block;
+  font-size: 26px;
+  color: var(--mint);
+  margin-bottom: 2px;
+}
+#pcompass p {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 275px;
+  margin: 12px auto 0;
+}
+#pcalendar .accent {
+  font-size: 13px;
+}
+.pmonth {
+  margin: 18px 0 12px;
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 2px;
+}
+.pgrid small {
+  padding: 5px;
+  font-size: 12px;
+}
+.pday {
+  width: 35px;
+  height: 34px;
+  border-radius: 50%;
+  justify-content: center;
+  margin: auto;
+  font-size: 14px;
+  position: relative;
+}
+.pday:hover {
+  background: var(--card);
+}
+.pday.chosen {
+  background: var(--mint);
+  color: var(--bg);
+  font-weight: 700;
+}
+.pday.today {
+  border: 1px solid var(--mint);
+}
+.event:after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #e7ae5c;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 2px;
+}
+.pevent {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--mint);
+}
+.pselected {
+  margin: 12px 0 4px;
+  font-weight: 550;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#pcalendar > small {
+  font-size: 12px;
+}
+.pfoot {
+  margin: 15px 2px;
+  color: var(--dim);
+  flex-wrap: wrap;
+}
+.pfoot button {
+  font-size: 13px;
+  gap: 7px;
+}
+#plocations {
+  max-height: 36vh;
+  overflow: auto;
+  margin: 10px 0;
+}
+#plocations .item {
+  text-align: start;
+}
+#plocations small {
+  text-align: end;
+}
+#pprefs select {
+  width: 100%;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 6px 0 13px;
+}
+dialog:has(.monthTable) {
+  width: min(760px, 96vw);
+}
+.monthTable {
+  overflow: auto;
+  max-height: 62vh;
+}
+.monthTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 15px;
+}
+.monthTable th,
+.monthTable td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+.monthTable thead {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+@media (max-width: 1160px) {
+  nav {
+    gap: 16px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .pcards {
+    gap: 12px;
+  }
+  .pcards section {
+    padding: 18px 14px;
+  }
+  .pwrap {
+    width: 95%;
+  }
+  .pday {
+    width: 31px;
+    height: 32px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1040px) {
+  nav button {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pday {
+    width: 28px;
+  }
+  .ptop h1 {
+    font-size: 25px;
+  }
+  .pcards h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 850px) {
+  #prayer {
+    height: calc(100dvh - var(--top) - var(--bottom) - 50px);
+  }
+  .pwrap {
+    padding: 17px 0 30px;
+    width: 93%;
+  }
+  .pcards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pcards section {
+    padding: 19px;
+  }
+  #pcalendar {
+    grid-column: 1/-1;
+  }
+  .ptop {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ptop > .flex {
+    gap: 8px;
+  }
+  .ptop .btn {
+    height: 36px;
+  }
+  .plocal {
+    display: none;
+  }
+  .phero:before {
+    left: -10%;
+    right: -35%;
+  }
+  .phero {
+    padding: 0 5%;
+  }
+  .pday {
+    width: 35px;
+    height: 35px;
+  }
+  nav button {
+    font-size: 11px;
+  }
+  .pcards {
+    margin-top: 15px;
+  }
+  .example {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .pcards {
+    grid-template-columns: 1fr;
+  }
+  .ptop > .flex {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .place {
+    max-width: 82%;
+  }
+  .place span {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .phero:before {
+    left: -63%;
+    right: -53%;
+  }
+  .phero {
+    height: 142px;
+  }
+  .pnext,
+  #pcount {
+    font-size: 13px;
+  }
+  #pname {
+    font-size: 27px;
+  }
+  #pname span {
+    margin-inline-start: 4px;
+  }
+  .ptop small {
+    font-size: 12px;
+  }
+  .ptop h1 {
+    font-size: 25px;
+  }
+  .pday {
+    width: 30px;
+    height: 33px;
+  }
+  nav button {
+    font-size: 10px;
+  }
+  .phero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0b2843ad, transparent);
+    z-index: -1;
+  }
+}
+[dir="rtl"] .phero:before,
+[dir="rtl"] .phero:after {
+  transform: scaleX(-1);
+}
+#prayer:focus {
+  outline: none;
+}
+.ptop .place span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place {
+  max-width: 38vw;
+}
+@media (max-width: 640px) {
+  .place {
+    max-width: 82%;
+  }
+}

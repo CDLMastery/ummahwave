@@ -1,0 +1,484 @@
+#daily {
+  height: calc(100dvh - var(--top) - var(--bottom));
+  overflow: auto;
+  outline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.dwrap {
+  max-width: 1260px;
+  width: 92%;
+  margin: auto;
+  padding: 23px 0 35px;
+}
+.dtop {
+  margin-bottom: 18px;
+}
+.dtop h1 {
+  margin-bottom: 4px;
+}
+#dhero {
+  border-radius: 19px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(105deg, #103642, #0e4f4d 58%, #0d343d);
+  border: 1px solid #296062;
+  padding: 20px 27px;
+  --mint: #58f2c5;
+  --dim: #b5d3d4;
+}
+#dhero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(pattern.svg) center/110px;
+  mask-image: linear-gradient(
+    100deg,
+    black,
+    transparent 28%,
+    transparent 72%,
+    black
+  );
+  opacity: 0.33;
+}
+.dlabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffdd9e;
+  font-weight: 600;
+}
+#dhero .arab {
+  text-align: center;
+  font-size: clamp(30px, 2.6vw, 42px);
+  line-height: 1.95;
+  margin: 0 5%;
+}
+.dtranslation,
+.dhitem p {
+  line-height: 1.65;
+  margin: 10px 0;
+  font-size: 16px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#dhero .dtranslation {
+  max-width: 880px;
+  text-align: center;
+  margin: 6px auto 12px;
+  color: #e2f1f2;
+}
+#daily details:not(.duaitem) {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 8px 0;
+}
+#daily details:not(.duaitem) p {
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+#daily summary {
+  cursor: pointer;
+}
+#dhero details:not([open]) {
+  width: fit-content;
+  margin: auto;
+}
+.dactions {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.dactions > button,
+.duaitem .accent {
+  gap: 6px;
+  font-size: 14px;
+  color: var(--mint);
+}
+.dactions svg {
+  width: 16px;
+}
+.dactions .dplay {
+  background: var(--mint);
+  color: #062723;
+  border: 0;
+  border-radius: 22px;
+  min-width: 110px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.dgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+.dmain,
+.dgrid > #tas {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 0 22px;
+}
+.dtabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  gap: 32px;
+}
+.dtabs button {
+  height: 61px;
+  color: var(--dim);
+  font-weight: 600;
+  position: relative;
+  gap: 9px;
+}
+.dtabs .selected {
+  color: var(--mint);
+  box-shadow: 0 2px var(--mint);
+}
+.dtabs button:last-child {
+  display: none;
+}
+.dbar,
+.duafilters {
+  margin: 17px 0;
+}
+.dperiod {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  gap: 2px;
+  background: var(--bg);
+}
+.dperiod button {
+  gap: 7px;
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  color: var(--dim);
+}
+.dperiod svg {
+  width: 16px;
+  height: 16px;
+}
+.dperiod .on {
+  color: var(--mint);
+  background: var(--wash);
+}
+.dhitem,
+.duaitem {
+  padding: 18px 2px;
+  border-top: 1px solid var(--line);
+}
+.dhitem .arab,
+.duaitem .arab {
+  font-size: 26px;
+  line-height: 2.05;
+  margin: 12px 0 5px;
+}
+.dhitem p,
+.duaitem p {
+  color: var(--dim);
+  font-size: 15px;
+}
+.dsource {
+  font-size: 12px;
+  color: var(--dim);
+}
+.dsource:hover {
+  color: var(--mint);
+}
+.dhbuttons {
+  margin-top: 14px;
+}
+.dhplus {
+  font-size: 15px;
+  color: var(--mint);
+  background: var(--wash);
+  min-width: 99px;
+}
+.dhplus:disabled {
+  background: var(--mint);
+  color: var(--bg);
+}
+#daily button:disabled {
+  cursor: default;
+}
+.dhundo,
+.tashead button {
+  color: var(--dim);
+}
+.dhundo:disabled,
+.tasbottom button:disabled {
+  opacity: 0.36;
+}
+.duafilters .search {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+}
+.duafilters .qselect {
+  max-width: 45%;
+}
+.duaitem > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.duaitem[open] > summary svg {
+  transform: rotate(180deg);
+}
+.duaitem .flex {
+  flex-wrap: wrap;
+}
+.dgrid > #tas {
+  position: sticky;
+  top: 14px;
+  padding: 20px 22px;
+}
+#tas {
+  text-align: center;
+}
+.tashead {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+#tas .arab {
+  font-size: 30px;
+  line-height: 1.9;
+  margin: 7px auto 3px;
+}
+#tasphrase {
+  font-weight: 550;
+  background: var(--panel);
+  border: none;
+  font-size: 14px;
+  color: var(--mint);
+  max-width: 98%;
+}
+#tasTap {
+  display: grid;
+  place-items: center;
+  width: min(215px, 85%);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--mint) var(--progress), var(--line) 0);
+  padding: 6px;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow:
+    0 0 0 8px var(--bg),
+    0 0 0 9px var(--line);
+  transition: transform 0.09s;
+}
+#tasTap:active {
+  transform: scale(0.96);
+}
+#tasInner {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background: radial-gradient(ellipse at top, var(--wash), var(--card));
+  border: 6px solid var(--panel);
+}
+#tasNumber {
+  font-size: 58px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-weight: 600;
+  color: var(--ink);
+}
+#tasHint {
+  font-size: 13px;
+  color: var(--dim);
+}
+.tasbottom {
+  margin: 25px 0 12px;
+  justify-content: center;
+}
+.tasbottom .btn {
+  min-width: 0;
+  padding: 0 12px;
+}
+.dcredit {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+@media (min-width: 851px) and (max-width: 1250px) {
+  nav {
+    gap: 13px;
+  }
+  nav button {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .menu {
+    gap: 11px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1080px) {
+  nav button {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 11px;
+  }
+  nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 850px) {
+  #daily {
+    height: calc(100dvh - var(--top) - var(--bottom) - 50px);
+  }
+  .dwrap {
+    padding: 16px 0;
+    width: 94%;
+  }
+  .dgrid {
+    display: block;
+    margin-top: 13px;
+  }
+  .dmain {
+    padding: 0 14px;
+  }
+  .dgrid > #tas {
+    display: none;
+  }
+  .dtabs button:last-child {
+    display: flex;
+  }
+  .dtabs {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .dtabs button {
+    font-size: 13px;
+    gap: 6px;
+    height: 49px;
+  }
+  .dtabs svg {
+    width: 16px;
+  }
+  #dcontent #tas {
+    padding: 16px 0;
+  }
+  .dtop {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .dtop small {
+    font-size: 11px;
+  }
+  .dtop .btn {
+    padding: 0 5px;
+  }
+  .dtop .btn svg {
+    display: none;
+  }
+  #dhero {
+    padding: 15px 16px;
+  }
+  #dhero .arab {
+    font-size: 26px;
+    margin: 10px 0 4px;
+  }
+  #dhero .dtranslation {
+    font-size: 14px;
+  }
+  .dactions .dplay {
+    min-width: auto;
+    height: 35px;
+  }
+  .dactions .flex small {
+    display: none;
+  }
+  .dperiod button {
+    padding: 5px 8px;
+  }
+  .dhitem .arab,
+  .duaitem .arab {
+    font-size: 23px;
+  }
+  .dbar small {
+    font-size: 11px;
+  }
+  .dbar {
+    gap: 6px;
+  }
+  .dhitem strong {
+    font-size: 14px;
+  }
+  .dhitem .dsource {
+    font-size: 11px;
+  }
+  nav {
+    gap: 1px;
+    justify-content: space-evenly;
+  }
+  nav button {
+    font-size: 10px;
+    max-width: 19%;
+    line-height: 1.05;
+  }
+}
+@media (max-width: 520px) {
+  .dtabs svg {
+    display: none;
+  }
+  .dtabs button {
+    font-size: 12px;
+  }
+  .dperiod button {
+    font-size: 12px;
+  }
+  .duafilters {
+    gap: 6px;
+  }
+  .duafilters .btn {
+    padding: 0 5px;
+  }
+  .dactions > button {
+    font-size: 13px;
+  }
+  .dactions {
+    gap: 6px;
+  }
+  .dtop .btn {
+    max-width: 34%;
+  }
+}
+@media (max-width: 360px) {
+  .dperiod svg {
+    display: none;
+  }
+  .dtabs button {
+    font-size: 11px;
+  }
+  nav button {
+    font-size: 9px;
+  }
+}
+@media (min-width: 851px) {
+  .dmain:has(#tas) .dtabs button:last-child {
+    display: flex;
+  }
+  .dmain:has(#tas) #tas {
+    padding: 18px;
+  }
+}
