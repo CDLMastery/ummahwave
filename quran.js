@@ -626,11 +626,7 @@ async function qText() {
           ) +
           btn("repeat", repeatTitle(), "qRepeat(" + v + ")") +
           memoryButton(c, v) +
-          '</div><div class="vtext"><div class="arab" lang="ar" dir="rtl">' +
-          text +
-          "</div>" +
-          (m
-            ? '<p dir="' +
+          '</div><div class="vtext">' + studyVerse(c,v,text,m) + (m && studyMode!==2 ? '<p dir="' +
               e.direction +
               '" lang="' +
               Q.tr +
@@ -1211,6 +1207,7 @@ function qViewBar(){
     '</div>'+(Q.paper?'<div class="qrFlip" dir="ltr"><button '+(pg>=604?'disabled':'')+' onclick="openQ(...qrStarts['+pg+'])" aria-label="'+t("Next page","Page suivante","الصفحة التالية")+'">←</button>'+
     '<select aria-label="'+t("Page","Page","الصفحة")+'" onchange="openQ(...qrStarts[this.selectedIndex])">'+qrStarts.map((_,i)=>'<option '+(i+1===pg?'selected':'')+'>'+ (i+1)+' / 604</option>').join("")+'</select>'+
     '<button '+(pg===1?'disabled':'')+' onclick="openQ(...qrStarts['+(pg-2)+'])" aria-label="'+t("Previous page","Page précédente","الصفحة السابقة")+'">→</button></div>':"");
+  studyBar();
 }
 function qSwitchView(paper){
   if(Q.paper===paper)return;
@@ -1279,3 +1276,136 @@ qrStyle.textContent=`
 @media(max-width:540px){#qrModes{padding:5px}#qrModes button,.qrFlip select{font-size:12px;padding:8px}#qrModes .qrFlip button{padding:4px}.paperMode .qinner{width:96%}}
 `;
 document.head.append(qrStyle);
+
+
+// Study tools
+const studyRoot="https://raw.githubusercontent.com/qazasaz/quranwbw/2bd267409c2a1bd6e1efc68c6215e82471f5ae6a/surahs/data/",studyLabels={"Khatmah":["Khatmah","Khatma","ختمة","Jatma","Khatma","Khatma"],"Days":["Days","Jours","أيام","Días","Tage","Giorni"],"Day":["Day","Jour","اليوم","Día","Tag","Giorno"],"Pages":["Pages","Pages","الصفحات","Páginas","Seiten","Pagine"],"Start":["Start","Commencer","ابدأ","Empezar","Starten","Inizia"],"Read":["Read","Lire","اقرأ","Leer","Lesen","Leggi"],"Mark complete":["Mark complete","Valider","تمت القراءة","Marcar como leído","Abschließen","Completa"],"Undo":["Undo","Annuler","تراجع","Deshacer","Rückgängig","Annulla"],"Restart":["Restart","Recommencer","إعادة البدء","Reiniciar","Neu starten","Ricomincia"],"Reset progress?":["Reset progress?","Réinitialiser la progression ?","حذف التقدم؟","¿Borrar el progreso?","Fortschritt zurücksetzen?","Azzerare i progressi?"],"Completed":["Completed","Terminé","مكتمل","Completado","Abgeschlossen","Completato"],"Word by word":["Word by word","Mot à mot","كلمة بكلمة","Palabra por palabra","Wort für Wort","Parola per parola"],"Memorize":["Memorize","Mémoriser","حفظ","Memorizar","Auswendig lernen","Memorizza"],"Reveal":["Reveal","Afficher","إظهار","Mostrar","Anzeigen","Mostra"],"Hide":["Hide","Masquer","إخفاء","Ocultar","Ausblenden","Nascondi"],"Ramadan":["Ramadan","Ramadan","رمضان","Ramadán","Ramadan","Ramadan"],"Suhoor ends":["Suhoor ends","Fin du souhour","نهاية السحور","Fin del suhur","Suhur endet","Fine suhur"],"Iftar":["Iftar","Iftar","الإفطار","Iftar","Iftar","Iftar"],"Preview":["Preview","Aperçu","معاينة","Vista previa","Vorschau","Anteprima"],"Nearby mosques":["Nearby mosques","Mosquées proches","المساجد القريبة","Mezquitas cercanas","Moscheen in der Nähe","Moschee vicine"],"Search 5 km":["Search 5 km","Rechercher à 5 km","بحث ضمن ٥ كم","Buscar en 5 km","Im Umkreis von 5 km suchen","Cerca entro 5 km"],"Search shares the approximate prayer location with Overpass. Distances are straight-line estimates.":["Search shares the approximate prayer location with Overpass. Distances are straight-line estimates.","La recherche transmet la position approximative à Overpass. Distances à vol d’oiseau.","يشارك البحث الموقع التقريبي مع Overpass. المسافات بخط مستقيم.","Se enviará la ubicación aproximada a Overpass. Distancias en línea recta.","Ungefährer Gebetsort wird an Overpass gesendet. Entfernungen in Luftlinie.","La ricerca invia la posizione approssimativa a Overpass. Distanze in linea d’aria."],"Mosque":["Mosque","Mosquée","مسجد","Mezquita","Moschee","Moschea"],"No mapped mosques found":["No mapped mosques found","Aucune mosquée cartographiée","لم نجد مساجد على الخريطة","Sin mezquitas registradas","Keine erfassten Moscheen","Nessuna moschea trovata"],"Loading…":["Loading…","Chargement…","جار التحميل…","Cargando…","Laden…","Caricamento…"],"Unavailable · Try again":["Unavailable · Try again","Indisponible · Réessayer","غير متاح · حاول مجدداً","No disponible · Reintentar","Nicht verfügbar · Erneut versuchen","Non disponibile · Riprova"],"Choose your city":["Choose your city","Choisissez votre ville","اختر مدينتك","Elige tu ciudad","Stadt auswählen","Scegli la città"],"Normal":["Normal","Normal","عادي","Normal","Normal","Normale"],"Today":["Today","Aujourd’hui","اليوم","Hoy","Heute","Oggi"],"Next":["Next","Suivant","التالي","Siguiente","Weiter","Avanti"],"Close":["Close","Fermer","إغلاق","Cerrar","Schließen","Chiudi"],"Select a verse":["Select a verse","Choisir un verset","اختر آية","Elegir aleya","Vers wählen","Scegli un versetto"],"Upcoming":["Upcoming","À venir","القادم","Próximo","Bevorstehend","In arrivo"],"Choose a word":["Choose a word","Choisir un mot","اختر كلمة","Elige una palabra","Wort wählen","Scegli una parola"]};
+const studyName=k=>studyLabels[k]?.[["en","fr","ar","es","de","it"].indexOf(lang)]||k;
+let studyMode="",studyWords=new Map();
+function studyButton(label,action,active=false){
+ return '<button type="button" class="studyBtn" aria-pressed="'+active+'" onclick="'+action+'">'+studyName(label)+'</button>';
+}
+function studyDialog(title,html){
+ document.querySelector("#studyDialog")?.remove();
+ const d=document.createElement("dialog");d.id="studyDialog";
+ d.innerHTML='<header><strong>'+studyName(title)+'</strong><button aria-label="'+studyName("Close")+'" onclick="this.closest(\'dialog\').close()">✕</button></header><section>'+html+'</section>';
+ document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d;
+}
+function studyDay(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+function studyRange(i,n){return [1+Math.floor(i*604/n),Math.floor((i+1)*604/n)]}
+function studyPlan(n){
+ if(n)store("khatmah",{n,start:studyDay(),done:0});
+ const p=read("khatmah",null),s=studyName;
+ if(!p)return studyDialog("Khatmah",'<p>604 '+s("Pages")+'</p>'+[7,15,30,60].map(i=>studyButton(i+" "+s("Days"),"studyPlan("+i+")")).join(""));
+ let today=Math.max(0,studyDay()-p.start);
+ let html='<p>'+p.done+' / '+p.n+' '+s("Days")+' · '+Math.floor(p.done*604/p.n)+' / 604 '+s("Pages")+'</p><progress max="'+p.n+'" value="'+p.done+'"></progress>';
+ if(p.done===p.n)html+='<h3>✓ '+s("Completed")+'</h3>';
+ for(let i=0;i<p.n;i++){
+ const [a,b]=studyRange(i,p.n);
+ html+='<div class="studyLine"><div><b>'+(i<p.done?"✓ ":"")+s("Day")+" "+(i+1)+(i===today?" · "+s("Today"):"")+'</b><small>'+new Date((p.start+i)*86400000).toLocaleDateString(lang,{month:"short",day:"numeric",timeZone:"UTC"})+' · '+s("Pages")+' '+a+'–'+b+'</small></div>'+
+ studyButton("Read","studyRead("+a+")")+(i===p.done?studyButton("Mark complete","studyDone(1)",true):i===p.done-1?studyButton("Undo","studyDone(-1)"):"")+'</div>';
+ }
+ const d=studyDialog("Khatmah",html+studyButton("Restart","studyReset()"));
+ if(p.done>2&&p.done<p.n)d.querySelectorAll(".studyLine")[p.done].scrollIntoView({block:"center"});
+}
+function studyReset(){if(confirm(studyName("Reset progress?"))){localStorage.removeItem("khatmah");studyPlan()}}
+function studyDone(delta){const p=read("khatmah",null);p.done=Math.min(p.n,Math.max(0,p.done+delta));store("khatmah",p);studyPlan()}
+function studyRead(a){$("#studyDialog").close();studyMode="";store("qrPageView",Q.paper=true);openQ(...qrStarts[a-1])}
+function studyBar(){
+ $("#qrModes").insertAdjacentHTML("beforeend",'<div class="studyBar">'+studyButton("Khatmah","studyPlan()")+
+ ["Word by word","Memorize"].map((k,i)=>studyButton(k,"studySet("+(i+1)+")",studyMode===i+1&&!Q.paper)).join("")+"</div>");
+}
+function studySet(mode){
+ studyMode=studyMode===mode&&!Q.paper?"":mode;
+ if(Q.paper)qSwitchView(false);else {qViewBar();qText()}
+}
+function studyVerse(c,v,text,translation){
+ if(studyMode===2)return '<button class="studyBtn" aria-expanded="false" onclick="studyReveal(this)">'+studyName("Reveal")+' · '+c+':'+v+'</button><div hidden><div class="arab" lang="ar" dir="rtl">'+text+'</div>'+(translation?'<p dir="auto">'+qEsc(translation.translation)+'</p>':'')+'</div>';
+ return '<div class="arab" lang="ar" dir="rtl">'+text+'</div>'+(studyMode===1?'<div class="wbw">'+studyButton("Word by word","studyLoad(this,"+c+','+v+")")+'</div>':'');
+}
+function studyReveal(b){const el=b.nextElementSibling;el.hidden=!el.hidden;b.setAttribute("aria-expanded",!el.hidden);b.textContent=studyName(el.hidden?"Reveal":"Hide")}
+async function studyFetch(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),22000);
+ try{let r=await fetch(url,{signal:controller.signal,credentials:"omit"});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(timer)}
+}
+async function studyLoad(btn,c,v){
+ const box=btn.parentElement;btn.disabled=true;btn.textContent=studyName("Loading…");
+ try{
+ if(!studyWords.has(c))studyWords.set(c,studyFetch(studyRoot+c+".json"));
+ const words=(await studyWords.get(c))[v].w;
+ box.innerHTML='<div dir="rtl"></div><p dir="ltr"></p><small>QuranWBW · English</small>';
+ const out=box.querySelector("p");out.textContent=studyName("Choose a word");
+ words.forEach(w=>{const b=document.createElement("button");b.className="studyBtn";b.lang="ar";b.textContent=w.c;
+ b.onclick=()=>{for(let a of box.querySelectorAll("button"))a.setAttribute("aria-pressed",a===b);out.textContent=w.d+" · "+w.e};box.firstChild.append(b)})
+ }catch(e){studyWords.delete(c);btn.disabled=false;btn.textContent=studyName("Unavailable · Try again")}
+}
+function studyPrayer(){
+ const on=read("ramadanMode",false);
+ $("#prayer .phero").insertAdjacentHTML("afterend",'<div class="studyBar">'+studyButton("Ramadan","studyRamadan()",on)+studyButton("Nearby mosques","studyMosques()")+studyButton("Khatmah","studyPlan()")+'</div><div id="fastTimes"></div>');
+}
+function studyRamadan(){store("ramadanMode",!read("ramadanMode",false));renderPrayer()}
+function studyFast(today,now){
+ const box=$("#fastTimes");if(!box||!read("ramadanMode",false))return;
+ if(P.settings.example){box.textContent=studyName("Choose your city");return}
+ const times=pCalc(today),a=times[0],b=times[4],isFajr=now<a||now>=b;
+ let end=now<a?a:now<b?b:pCalc(today+DAY)[0],h=hijri(today);
+ let sec=Math.ceil((end-now)/1000);
+ let clock=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,"0")).join(":");
+ box.innerHTML='<div class="studyLine"><div><b>'+studyName("Ramadan")+' · '+(h[1]===9?studyName("Day")+" "+h[2]:studyName("Preview"))+'</b><small>'+studyName("Suhoor ends")+' · '+pTime(a)+' &nbsp; '+studyName("Iftar")+' · '+pTime(b)+'</small></div><b>'+studyName(isFajr?"Suhoor ends":"Iftar")+' · '+([a,b,end].every(Number.isFinite)?clock:"—")+'</b></div>'
+}
+const mosqueCache=new Map();
+function studyMosques(){
+ if(P.settings.example)return pChoose();
+ const [, ,lat,lon]=P.settings.place;
+ const a=+Number(lat).toFixed(2),b=+Number(lon).toFixed(2);
+ const d=studyDialog("Nearby mosques",'<b>'+qEsc(pLocation())+'</b><p>'+studyName("Search shares the approximate prayer location with Overpass. Distances are straight-line estimates.")+'</p>'+studyButton("Search 5 km","studySearch(this,"+a+','+b+")")+'<small>© OpenStreetMap contributors · ODbL</small><div id="nearResults"></div>');
+}
+function studyPoints(data,a,b){
+ if(data.remark)throw Error(data.remark);
+ const rad=Math.PI/180;
+ return data.elements.map(o=>{
+ const {lat,lon}=o.center||o,t=o.tags||{},y=(lat-a)*111.195,x=(lon-b)*111.195*Math.cos(a*rad);
+ return {lat,lon,x,y,d:Math.hypot(x,y),name:t["name:"+lang]||t.name||t["name:en"]||studyName("Mosque"),addr:[t["addr:housenumber"],t["addr:street"]].filter(Boolean).join(" ")};
+ }).filter(o=>o.d<=5).sort((u,v)=>u.d-v.d).slice(0,25)
+}
+async function studySearch(button,a,b){
+ const list=$("#nearResults");button.disabled=true;list.textContent=studyName("Loading…");
+ const key=a+","+b,query='[out:json][timeout:15];nwr(around:5000,'+key+')["amenity"="place_of_worship"]["religion"="muslim"];out center 150;';
+ try{
+ let data=mosqueCache.get(key)||await studyFetch("https://overpass-api.de/api/interpreter?data="+encodeURIComponent(query));
+ let points=studyPoints(data,a,b);mosqueCache.set(key,data);
+ if(!points.length){list.textContent=studyName("No mapped mosques found");return}
+ list.innerHTML='<div class="nearChart" dir="ltr"><b>N</b><strong>+</strong></div><div class="nearList"></div>';
+ const chart=list.firstChild;
+ points.forEach(({name,addr,x,y,d,lat,lon},i)=>{
+ const pin=document.createElement("button"),row=document.createElement("button");
+ pin.textContent=i+1;pin.title=name;pin.style.left=50+9*x+"%";pin.style.top=50-9*y+"%";
+ row.innerHTML='<b dir="auto">'+(i+1)+'. '+qEsc(name)+'</b><small>'+qEsc(addr)+' · '+d.toFixed(2)+' km · '+Math.round((Math.atan2(x,y)*180/Math.PI+360)%360)+'°</small><small dir="ltr">'+lat.toFixed(5)+', '+lon.toFixed(5)+'</small>';
+ const select=()=>{for(let el of list.querySelectorAll("button"))el.classList.toggle("selected",el===row||el===pin)};
+ pin.onclick=()=>{select();row.scrollIntoView({block:"nearest"})};row.onclick=()=>{select();chart.scrollIntoView({block:"nearest"})};
+ chart.append(pin);list.lastChild.append(row)
+ })
+ }catch(e){list.textContent=studyName("Unavailable · Try again")}finally{button.disabled=false}
+}
+const studyStyle=document.createElement("style");
+studyStyle.textContent=`
+.studyBar,.studyLine{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 0}
+.studyLine{padding:13px 0;border-bottom:1px solid var(--line)}
+.studyLine>div{flex:1;min-width:140px}
+.studyBtn,#qrModes .studyBtn,#studyDialog button{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px}
+.studyBtn[aria-pressed=true],#qrModes .studyBtn[aria-pressed=true],#studyDialog button[aria-pressed=true],#studyDialog .selected{background:var(--mint);color:#07221e;z-index:2}
+#studyDialog{width:min(510px,94vw);max-height:85dvh;margin:auto;background:var(--panel);color:inherit;border:1px solid var(--line);padding:0;border-radius:20px}
+#studyDialog::backdrop{background:#020911ab}
+#studyDialog header{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);z-index:3}
+#studyDialog section{padding:18px;line-height:1.6}
+#studyDialog progress{width:100%;accent-color:var(--mint)}
+#studyDialog small,#fastTimes small,.wbw small{display:block;opacity:.8}
+#studyDialog button,.wbw button{margin:2px}
+.wbw .studyBtn[lang=ar]{font-size:24px;line-height:1.7}
+.wbw p{color:var(--mint)}
+#studyDialog .nearChart{position:relative;margin:18px auto;width:min(100%,330px);aspect-ratio:1;background:radial-gradient(circle,transparent 34%,var(--line) 35%,transparent 36%);border:1px solid var(--line);border-radius:50%;text-align:center}
+#studyDialog .nearChart button,.nearChart strong{position:absolute;transform:translate(-50%,-50%);margin:0;padding:0;width:26px;height:26px;left:50%;top:50%;border-radius:50%}
+.nearChart strong{color:var(--mint)}
+#studyDialog .nearList button{width:100%;text-align:start}
+`;
+document.head.append(studyStyle);

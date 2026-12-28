@@ -214,6 +214,7 @@ function renderPrayer() {
       "قد تختلف الأوقات عن المسجد المحلي.",
     ) +
     "</small></div></div>";
+  studyPrayer();
   pCompass();
   pTick(true);
 }
@@ -249,6 +250,7 @@ function pTick(force = false) {
     pSchedule();
     pCalendar();
   }
+  studyFast(today,now);
   $("#pclock").textContent = pTime(now, true);
   let seconds = Math.ceil(((P.next?.time || now) - now) / 1000);
   const timer = [
